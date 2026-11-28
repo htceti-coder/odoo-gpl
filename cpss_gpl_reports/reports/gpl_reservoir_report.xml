@@ -155,14 +155,9 @@
         </t>
     </template>
 
-    <!-- Action pour le rapport Excel des réservoirs -->
-    <record id="action_report_gpl_reservoir_xlsx" model="ir.actions.report">
-        <field name="name">État des Réservoirs GPL (Excel)</field>
-        <field name="model">stock.lot</field>
-        <field name="report_type">xlsx</field>
-        <field name="report_name">cpss_gpl_reports.report_gpl_reservoir_xlsx</field>
-        <field name="report_file">Etat_Reservoirs_GPL</field>
-        <field name="binding_model_id" ref="stock.model_stock_lot"/>
-        <field name="binding_type">report</field>
-    </record>
+    <!-- Odoo 19 (+ 17 d'ailleurs) : report_type accepte uniquement
+         qweb-html / qweb-pdf / qweb-text — "xlsx" exige le module OCA
+         report_xlsx. Cette action n'avait ni template QWeb ni générateur
+         Python (cpss_gpl_reports.report_gpl_reservoir_xlsx n'existe pas),
+         donc elle n'était jamais fonctionnelle : record supprimé. -->
 </odoo>

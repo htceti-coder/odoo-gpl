@@ -69,7 +69,8 @@
             <field name="name">Services GPL</field>
             <field name="parent_id" ref="product_category_gpl"/>
             <field name="property_cost_method">standard</field>
-            <field name="property_valuation">manual_periodic</field>
+            <!-- Odoo 19 : "manual_periodic" renommé "periodic" -->
+            <field name="property_valuation">periodic</field>
         </record>
 
     </data>
