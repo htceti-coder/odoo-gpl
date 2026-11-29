@@ -218,7 +218,7 @@
                     <field name="days_until_test"/>
                     <field name="is_gpl_reservoir"/>
                     <templates>
-                        <t t-name="kanban-box">
+                        <t t-name="card">
                             <div class="oe_kanban_card oe_kanban_global_click"
                                  t-attf-class="#{record.reservoir_status.raw_value == 'expired' ? 'border-danger' : record.reservoir_status.raw_value == 'expiring_soon' ? 'border-warning' : ''}">
                                 <div class="oe_kanban_content">

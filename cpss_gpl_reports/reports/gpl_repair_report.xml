@@ -51,9 +51,6 @@
                                         <t t-if="doc.client_id.phone">
                                             <i class="fa fa-phone"/> <span t-field="doc.client_id.phone"/><br/>
                                         </t>
-                                        <t t-if="doc.client_id.mobile">
-                                            <i class="fa fa-mobile"/> <span t-field="doc.client_id.mobile"/><br/>
-                                        </t>
                                     </p>
                                 </div>
                             </div>

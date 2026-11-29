@@ -95,7 +95,7 @@
             </tr>
             <tr>
                 <td>Tél :</td>
-                <td class ="gris-small"><span t-esc="env.company.partner_id.mobile" /></td>
+                <td class ="gris-small"><span t-esc="env.company.partner_id.phone" /></td>
                 <td>NIF :</td>
                 <td class ="gris-small">[............]</td>
             </tr>
