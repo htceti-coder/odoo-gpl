@@ -161,7 +161,7 @@
                     <filter name="has_products" string="Avec produits" domain="[('product_count', '>', 0)]"/>
 
 
-                    <group expand="0" string="Grouper par">
+                    <group>
                         <filter name="group_country" string="Pays" context="{'group_by': 'country_id'}"/>
                         <filter name="group_active" string="Statut" context="{'group_by': 'active'}"/>
                     </group>

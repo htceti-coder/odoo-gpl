@@ -495,7 +495,7 @@
                         domain="[('test_type', '=', 'exceptional')]"/>
 
                 <!-- Groupes -->
-                <group expand="1" string="Grouper par">
+                <group>
                     <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
                     <filter string="Résultat" name="group_result" context="{'group_by': 'result'}"/>
                     <filter string="Type de test" name="group_test_type" context="{'group_by': 'test_type'}"/>

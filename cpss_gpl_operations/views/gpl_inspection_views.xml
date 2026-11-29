@@ -244,7 +244,7 @@
                 <separator/>
                 <filter string="Ce mois" name="this_month"
                         domain="[('date_start', '&gt;=', (datetime.datetime.now()).strftime('%Y-%m-01'))]"/>
-                <group expand="0" string="Grouper par">
+                <group>
                     <filter name="group_by_state" string="État" context="{'group_by': 'state'}"/>
                     <filter name="group_by_result" string="Résultat" context="{'group_by': 'result'}"/>
                     <filter name="group_by_type" string="Type" context="{'group_by': 'inspection_type'}"/>
