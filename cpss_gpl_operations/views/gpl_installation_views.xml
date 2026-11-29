@@ -292,7 +292,7 @@
                                 ('date_start', '&lt;', (context_today() + datetime.timedelta(days=7-context_today().weekday())).strftime('%Y-%m-%d'))]"/>
                 <filter string="Ce mois" name="this_month"
                         domain="[('date_start', '&gt;=', (datetime.datetime.now()).strftime('%Y-%m-01'))]"/>
-                <group expand="0" string="Grouper par">
+                <group>
                     <filter name="group_by_state" string="État" context="{'group_by': 'state'}"/>
                     <filter name="group_by_date" string="Date" context="{'group_by': 'date_start:month'}"/>
                 </group>
