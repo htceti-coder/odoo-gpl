@@ -150,7 +150,7 @@
         <field name="name">gpl.appointment.kanban</field>
         <field name="model">gpl.appointment</field>
         <field name="arch" type="xml">
-            <kanban class="o_kanban_small_column" default_group_by="state">
+            <kanban class="o_kanban_small_column" default_group_by="state" highlight_color="color">
                 <field name="name"/>
                 <field name="appointment_date"/>
                 <field name="license_plate"/>
@@ -160,8 +160,8 @@
                 <field name="color"/>
                 <field name="appointment_status"/>
                 <templates>
-                    <t t-name="kanban-box">
-                        <div t-attf-class="oe_kanban_color_#{kanban_getcolor(record.color.raw_value)} oe_kanban_card oe_kanban_global_click">
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click">
                             <div class="o_dropdown_kanban dropdown">
                                 <a class="dropdown-toggle o-no-caret btn" role="button" data-bs-toggle="dropdown" href="#" aria-label="Dropdown menu" title="Dropdown menu">
                                     <span class="fa fa-ellipsis-v"/>
