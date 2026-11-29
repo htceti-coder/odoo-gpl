@@ -270,7 +270,7 @@
                 <separator/>
                 <filter string="Archivés" name="inactive" domain="[('active', '=', False)]"/>
 
-                <group expand="0" string="Grouper par">
+                <group>
                     <filter string="Statut" name="group_status" context="{'group_by': 'status_id'}"/>
                     <filter string="Client" name="group_client" context="{'group_by': 'client_id'}"/>
                     <filter string="Modèle" name="group_model" context="{'group_by': 'model_id'}"/>
