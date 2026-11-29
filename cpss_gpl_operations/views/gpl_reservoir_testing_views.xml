@@ -261,11 +261,7 @@
                 </sheet>
 
                 <!-- Chatter -->
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -340,7 +336,7 @@
                              colors='{"draft": "muted", "planned": "info", "in_progress": "warning", "done": "success", "cancel": "danger"}'/>
 
                 <templates>
-                    <t t-name="kanban-box">
+                    <t t-name="card">
                         <div t-attf-class="oe_kanban_global_click oe_kanban_card"
                              t-attf-style="border-left: 5px solid #{
                                 record.result.raw_value == 'pass' ? '#28a745' :
@@ -495,7 +491,7 @@
                         domain="[('test_type', '=', 'exceptional')]"/>
 
                 <!-- Groupes -->
-                <group expand="1" string="Grouper par">
+                <group>
                     <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
                     <filter string="Résultat" name="group_result" context="{'group_by': 'result'}"/>
                     <filter string="Type de test" name="group_test_type" context="{'group_by': 'test_type'}"/>

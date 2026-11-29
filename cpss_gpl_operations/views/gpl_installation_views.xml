@@ -98,11 +98,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -165,7 +161,7 @@
                             sum_field="total_amount_ttc"/>
 
                 <templates>
-                    <t t-name="kanban-box">
+                    <t t-name="card">
                         <div t-attf-class="oe_kanban_global_click oe_kanban_card"
                              t-attf-style="border-left: 5px solid #{
                                 record.state.raw_value == 'done' ? '#28a745' :
@@ -182,7 +178,6 @@
                                     <a role="menuitem" type="edit" class="dropdown-item">Modifier</a>
                                     <a role="menuitem" type="delete" class="dropdown-item">Supprimer</a>
                                     <div role="separator" class="dropdown-divider"/>
-                                    <ul class="oe_kanban_colorpicker" data-field="color"/>
                                 </div>
                             </div>
 
@@ -292,7 +287,7 @@
                                 ('date_start', '&lt;', (context_today() + datetime.timedelta(days=7-context_today().weekday())).strftime('%Y-%m-%d'))]"/>
                 <filter string="Ce mois" name="this_month"
                         domain="[('date_start', '&gt;=', (datetime.datetime.now()).strftime('%Y-%m-01'))]"/>
-                <group expand="0" string="Grouper par">
+                <group>
                     <filter name="group_by_state" string="État" context="{'group_by': 'state'}"/>
                     <filter name="group_by_date" string="Date" context="{'group_by': 'date_start:month'}"/>
                 </group>
