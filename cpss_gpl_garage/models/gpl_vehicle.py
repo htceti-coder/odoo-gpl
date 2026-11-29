@@ -30,8 +30,8 @@ class GplVehicle(models.Model):
     # === CLIENT ET CONTACT ===
     client_id = fields.Many2one('res.partner', 'Client', required=True, tracking=True,
                                 domain=[('is_company', '=', False)])
+    # Odoo 19 : res.partner.mobile supprimé (phone reste) — plus de client_mobile
     client_phone = fields.Char(related='client_id.phone', readonly=True)
-    client_mobile = fields.Char(related='client_id.mobile', readonly=True)
     client_email = fields.Char(related='client_id.email', readonly=True)
 
     # === PLANNING ET RENDEZ-VOUS ===

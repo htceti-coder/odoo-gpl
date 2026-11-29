@@ -271,7 +271,7 @@
                 <separator/>
 
                 <!-- Groupements -->
-                <group expand="0" string="Grouper par">
+                <group>
                     <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
                     <filter string="Service" name="group_service" context="{'group_by': 'service_type'}"/>
                     <filter string="Véhicule" name="group_vehicle" context="{'group_by': 'vehicle_id'}"/>
