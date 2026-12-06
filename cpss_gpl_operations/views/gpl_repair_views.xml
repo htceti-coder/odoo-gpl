@@ -90,11 +90,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -151,7 +147,7 @@
                             colors='{"draft": "muted", "planned": "info", "in_progress": "warning", "done": "success", "cancel": "danger"}' />
 
                 <templates>
-                    <t t-name="kanban-box">
+                    <t t-name="card">
                         <div t-attf-class="oe_kanban_global_click oe_kanban_card"
                              t-attf-style="border-left: 5px solid
                                 #{record.priority and record.priority.raw_value == '2' ? '#dc3545' : ''}
@@ -272,7 +268,7 @@
                         domain="[('date_start', '&gt;=', (datetime.date.today() - datetime.timedelta(days=datetime.date.today().weekday())).strftime('%Y-%m-%d'))]"/>
                 <filter string="Ce mois" name="this_month"
                         domain="[('date_start', '&gt;=', time.strftime('%Y-%m-01'))]"/>
-                <group expand="0" string="Grouper par">
+                <group>
                     <filter name="group_by_state" string="État" context="{'group_by': 'state'}"/>
                     <filter name="group_by_type" string="Type" context="{'group_by': 'repair_type'}"/>
                     <filter name="group_by_priority" string="Priorité" context="{'group_by': 'priority'}"/>

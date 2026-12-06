@@ -81,7 +81,6 @@
                         <group string="Client">
                             <field name="client_id" required="1" options="{'no_create_edit': False, 'create_name_field': 'name'}"/>
                             <field name="client_phone" widget="phone" readonly="1"/>
-                            <field name="client_mobile" widget="phone" readonly="1"/>
                             <field name="client_email" widget="email" readonly="1"/>
                         </group>
                     </group>
@@ -114,11 +113,7 @@
                 </sheet>
 
                 <!-- Chatter -->
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -159,7 +154,7 @@
                         sum_field="id"/>
 
                 <templates>
-                <t t-name="kanban-box">
+                <t t-name="card">
                     <div t-attf-class="oe_kanban_global_click oe_kanban_card"
                          t-attf-style="border-left: 5px solid #6c757d;">
                          <!-- Top menu positioned absolutely at the right -->
@@ -171,7 +166,6 @@
                                 <a role="menuitem" type="edit" class="dropdown-item">Modifier</a>
                                 <a role="menuitem" type="delete" class="dropdown-item">Supprimer</a>
                                 <div role="separator" class="dropdown-divider"/>
-                                <ul class="oe_kanban_colorpicker" data-field="color"/>
                             </div>
                         </div>
 
@@ -180,7 +174,7 @@
                              <!-- Vehicle Brand Icon and Info -->
                             <div class="d-flex align-items-right mb-2">
                                 <div t-if="record.image_128.raw_value" class="me-2">
-                                    <img t-att-src="kanban_image('gpl.vehicle', 'image_128', record.id.raw_value)"
+                                    <img t-att-src="'/web/image/gpl.vehicle/' + record.id.raw_value + '/image_128'"
      alt="Vehicle Image" class="oe_kanban_image" t-att-style="'width: 40px; height: 40px;'"/>
                                 </div>
                                 <div class="align-items-right ms-3">
@@ -270,7 +264,7 @@
                 <separator/>
                 <filter string="Archivés" name="inactive" domain="[('active', '=', False)]"/>
 
-                <group expand="0" string="Grouper par">
+                <group>
                     <filter string="Statut" name="group_status" context="{'group_by': 'status_id'}"/>
                     <filter string="Client" name="group_client" context="{'group_by': 'client_id'}"/>
                     <filter string="Modèle" name="group_model" context="{'group_by': 'model_id'}"/>

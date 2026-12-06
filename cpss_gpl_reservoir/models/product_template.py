@@ -105,7 +105,9 @@ class ProductTemplate(models.Model):
         """Configure automatiquement le produit pour GPL"""
         if self.is_gpl_reservoir:
             # Configuration automatique pour réservoirs
-            self.detailed_type = 'product'
+            # Odoo 19 : detailed_type supprimé — produit stockable = type 'consu' + is_storable
+            self.type = 'consu'
+            self.is_storable = True
             self.tracking = 'serial'
             self.is_gpl_component = True
 

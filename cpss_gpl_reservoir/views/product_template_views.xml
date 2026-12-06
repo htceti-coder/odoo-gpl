@@ -156,7 +156,7 @@
 
                 <!-- Ajouter groupes GPL -->
                 <xpath expr="//group" position="after">
-                <group string="Regroupement GPL">
+                <group>
                     <filter name="group_fabricant" string="Fabricant GPL" context="{'group_by': 'gpl_fabricant_id'}"/>
                     <filter name="group_gpl_type" string="Type GPL" context="{'group_by': 'is_gpl_reservoir'}"/>
                 </group>

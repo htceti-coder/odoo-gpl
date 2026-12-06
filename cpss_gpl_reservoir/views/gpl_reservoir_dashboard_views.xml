@@ -202,7 +202,7 @@
                     <field name="reservoirs_expiring_soon"/>
                     <field name="average_age"/>
                     <templates>
-                        <t t-name="kanban-box">
+                        <t t-name="card">
                             <div class="oe_kanban_card oe_kanban_global_click">
                                 <div class="o_kanban_card_header">
                                     <div class="o_kanban_card_header_title">
